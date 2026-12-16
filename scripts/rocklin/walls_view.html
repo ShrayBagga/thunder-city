@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  Dev tool: draw an area's rebuilt buildings (walls_build.py: photo-textured walls, plain roofs) from given eye
+  positions and send each frame to splat_render_recv.py, to compare with the real photos.
+
+  http://localhost:3000/scripts/rocklin/walls_view.html?area=walls1&views=<url of [[x, y, z, yawDeg, pitchDeg, name], …]>&port=3995
+-->
+<meta charset="utf-8">
+<title>walls view</title>
+<style>body { margin: 0; background: #000; color: #9f9; font: 12px monospace } canvas { display: block }</style>
+<div id="log">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const base = `/scripts/rocklin/raw/walls/${q.get('area')}/`;
+const log = (s) => { document.getElementById('log').textContent = s; };
+const W = await (await fetch(base + 'walls.json')).json();
+const views = await (await fetch(q.get('views'))).json();
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1024, 768);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc8dcf0);
+const loader = new THREE.TextureLoader();
+const aniso = renderer.capabilities.getMaxAnisotropy();
+// walls: one textured quad each (photo colours, unlit)
+for (const w of W.walls) {
+  const t = await loader.loadAsync(base + 'tex/' + w.tex); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+  const g = new THREE.BufferGeometry();
+  const [ax, az] = w.a, [cx, cz] = w.c;
+  g.setAttribute('position', new THREE.Float32BufferAttribute([ax, w.y0, az, cx, w.y0, cz, cx, w.y1, cz, ax, w.y1, az], 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, toneMapped: false })));
+}
+// roofs: flat caps at the wall top (not modelled yet), and walls nobody photographed, plain
+// the plain fill sits 1.5 m inside the outline: photo walls were moved to where the photos measured them (up to ~1.3 m
+// either way), and must not end up behind it
+function inset(p, d) {
+  const n = p.length, area = p.reduce((s, q, i) => s + q.x * p[(i + 1) % n].y - p[(i + 1) % n].x * q.y, 0), sg = area > 0 ? 1 : -1;
+  const lines = p.map((q, i) => { const r = p[(i + 1) % n], dx = r.x - q.x, dy = r.y - q.y, L = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / L) * sg, ny = (dx / L) * sg; return { x: q.x + nx * d, y: q.y + ny * d, dx, dy }; });
+  return lines.map((a, i) => { const b = lines[(i + n - 1) % n], den = b.dx * a.dy - b.dy * a.dx;
+    if (Math.abs(den) < 1e-6) return new THREE.Vector2(a.x, a.y);
+    const t = ((a.x - b.x) * a.dy - (a.y - b.y) * a.dx) / den; return new THREE.Vector2(b.x + b.dx * t, b.y + b.dy * t); });
+}
+for (const b of W.buildings) {
+  const raw = []; for (let i = 0; i < b.pts.length; i += 2) raw.push(new THREE.Vector2(b.pts[i], b.pts[i + 1]));
+  const pts = inset(raw, 15);
+  const shape = new THREE.Shape(pts);
+  const g = new THREE.ShapeGeometry(shape); g.rotateX(Math.PI / 2); g.translate(0, b.wall_top, 0);
+  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x6b625a, side: THREE.DoubleSide })));
+  const ext = new THREE.ExtrudeGeometry(shape, { depth: b.wall_top - b.ground, bevelEnabled: false });
+  ext.rotateX(Math.PI / 2); ext.translate(0, b.wall_top, 0);
+  scene.add(new THREE.Mesh(ext, new THREE.MeshBasicMaterial({ color: 0xb8afa3, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })));
+}
+// ground
+const gnd = Math.min(...W.buildings.map((b) => b.ground));
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ color: 0x8a867e }));
+plane.rotateX(-Math.PI / 2); plane.position.set(W.centre[0], gnd - 2, W.centre[1]); scene.add(plane);
+const cam = new THREE.PerspectiveCamera(60, 4 / 3, 0.5, 8000); cam.rotation.order = 'YXZ';
+const port = q.get('port') ?? '3995';
+for (const v of views) {
+  cam.position.set(v[0], v[1], v[2]); cam.rotation.set(THREE.MathUtils.degToRad(v[4] ?? 0), THREE.MathUtils.degToRad(v[3]), 0);
+  renderer.render(scene, cam);
+  await fetch(`http://127.0.0.1:${port}/${v[5]}.png`, { method: 'POST', body: renderer.domElement.toDataURL('image/png') });
+}
+window.__done = true; log(`done ${views.length}`);
+</script>

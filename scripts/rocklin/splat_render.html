@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Dev tool: render a trained splat (raw .ply, COLMAP frame) from given cameras and send each frame as a PNG to
+  splat_render_recv.py. Used by the Difix3D-style clean-up (novel_views.py → here → Difix → retrain).
+
+  http://localhost:3000/scripts/rocklin/splat_render.html?ply=<url>&poses=<url>&from=0&to=240&port=3998&prefix=s2500_
+-->
+<meta charset="utf-8">
+<title>splat render</title>
+<style>body { margin: 0; background: #000; color: #9f9; font: 12px monospace } canvas { display: block }</style>
+<div id="log">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
+
+const q = new URLSearchParams(location.search);
+const log = (s) => { document.getElementById('log').textContent = s; };
+const poses = await (await fetch(q.get('poses'))).json();
+const from = +(q.get('from') ?? 0), to = Math.min(poses.length, +(q.get('to') ?? poses.length));
+const port = q.get('port') ?? '3998';
+const { w, h } = poses[0];
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(w, h); renderer.setClearColor(0x000000);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new SparkRenderer({ renderer }));
+const mesh = new SplatMesh({ url: q.get('ply') });
+scene.add(mesh);
+if (mesh.initialized) await mesh.initialized;
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(h / 2 / poses[0].f) * 180 / Math.PI, w / h, 0.005, 2000);
+// Wait without setTimeout: a hidden browser pane throttles timers to ~1 a minute (a 240-view run stalled at 85).
+// Message-channel yields aren't throttled, so the splat sort (a worker) still gets its turn.
+const tick = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
+const sleep = async (ms) => { const end = performance.now() + ms; while (performance.now() < end) await tick(); };
+
+window.__done = false;
+for (let i = from; i < to; i++) {
+  const p = poses[i];
+  cam.fov = 2 * Math.atan(p.h / 2 / p.f) * 180 / Math.PI; cam.aspect = p.w / p.h; cam.updateProjectionMatrix(); // lenses differ per list entry
+  const [qw, qx, qy, qz] = p.qvec;
+  const R = new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion(qx, qy, qz, qw)); // world → camera
+  const Rt = R.clone().transpose();
+  const t = new THREE.Vector3(...p.tvec).applyMatrix4(Rt).negate(); // camera centre C = -Rᵀt
+  // COLMAP camera: x right, y down, z ahead; three.js: x right, y up, looking down -z
+  const m = Rt.multiply(new THREE.Matrix4().makeScale(1, -1, -1));
+  m.setPosition(t);
+  m.decompose(cam.position, cam.quaternion, cam.scale); // (setting matrixWorld directly gets overwritten by render())
+  cam.updateMatrixWorld(true);
+  for (let k = 0; k < 10; k++) { renderer.render(scene, cam); await sleep(35); } // let the splat sort settle
+  const url = renderer.domElement.toDataURL('image/png');
+  await fetch(`http://127.0.0.1:${port}/${q.get('prefix') ?? ''}${p.name}`, { method: 'POST', body: url });
+  log(`${i + 1 - from}/${to - from} ${p.name}`);
+}
+window.__done = true;
+log(`done ${to - from}`);
+</script>

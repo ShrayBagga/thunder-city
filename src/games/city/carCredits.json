@@ -1,0 +1,90 @@
+{
+ "sedan": {
+  "title": "Toyota Camry 2020",
+  "author": "ItsDiyor",
+  "author_url": "https://sketchfab.com/ItsDiyor",
+  "url": "https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "hatch": {
+  "title": "Toyota Prius 2020",
+  "author": "ItsDiyor",
+  "author_url": "https://sketchfab.com/ItsDiyor",
+  "url": "https://sketchfab.com/3d-models/toyota-prius-2020-ad0d925cb51040798d96f166db8c7f80",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "suv": {
+  "title": "2021 Toyota RAV4 Hybrid",
+  "author": "tonielpro520",
+  "author_url": "https://sketchfab.com/tonielpro520",
+  "url": "https://sketchfab.com/3d-models/2021-toyota-rav4-hybrid-de74fe4e98004c92b1103947597d1b53",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "sports": {
+  "title": "Ford Mustang Shelby GT500",
+  "author": "Jiaxing",
+  "author_url": "https://sketchfab.com/saitoyang",
+  "url": "https://sketchfab.com/3d-models/ford-mustang-shelby-gt500-0eaa7a16796540f29461ddae05ecdeb3",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "pickup": {
+  "title": "2018 Ford F-150 Raptor",
+  "author": "Galaxy Car Showroom",
+  "author_url": "https://sketchfab.com/adrianaflak09",
+  "url": "https://sketchfab.com/3d-models/2018-ford-f-150-raptor-096aa1ba46984eeeb196b75f4d213a0a",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "van": {
+  "title": "2022 Kia Carnival",
+  "author": "tonielpro520",
+  "author_url": "https://sketchfab.com/tonielpro520",
+  "url": "https://sketchfab.com/3d-models/2022-kia-carnival-d7c438d0d2d64ce092e396fa802d7830",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "taxi": {
+  "title": "2001 Crown Victoria Taxi Game Prop",
+  "author": "8sianDude",
+  "author_url": "https://sketchfab.com/haoliu95",
+  "url": "https://sketchfab.com/3d-models/2001-crown-victoria-taxi-game-prop-2429a825ff1646568e8e6e1453f9c501",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "police": {
+  "title": "Police car",
+  "author": "SpatialNeglect",
+  "author_url": "https://sketchfab.com/jeandiz",
+  "url": "https://sketchfab.com/3d-models/police-car-9166b13b6ae341f4bfc093edb71d74f4",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "plane": {
+  "title": "Cessna172",
+  "author": "KOG_THORNS",
+  "author_url": "https://sketchfab.com/ioai25312",
+  "url": "https://sketchfab.com/3d-models/cessna172-d1b15841c29c43d0862667300bad55a4",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "selva": {
+  "title": "Selva Hypercar concept by Max Hordin 2019",
+  "author": "Max Hordin",
+  "author_url": "https://sketchfab.com/maxhordin",
+  "url": "https://sketchfab.com/3d-models/selva-hypercar-concept-by-max-hordin-2019-e426a6e57b364b3fa6c29775c72cac05",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "goblin": {
+  "title": "Fictional supercar - V12 Goblin",
+  "author": "ollitei",
+  "author_url": "https://sketchfab.com/ollitei",
+  "url": "https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786",
+  "license": "CC Attribution",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "thunder-city",
+  "version": "1.0.0",
+  "description": "An open-world driving game on the real map of the world, in the browser.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^2.0.5",
+    "@sparkjsdev/spark": "^2.4.0",
+    "3d-tiles-renderer": "^0.5.4",
+    "maplibre-gl": "^5.24.1",
+    "pbf": "^4.0.2",
+    "pmtiles": "^4.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.184.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8",
+    "vitest": "^1.0.0"
+  }
+}

@@ -1,0 +1,131 @@
+/*
+ * Lettering (gameFonts.ts loads it): free look-alikes of what big crime games use, all under the Open Font License.
+ * --sc-big: the title, money, speed, BUSTED; --sc-head: headings (Art Deco); --sc-text: everything else on screen.
+ */
+.sc, .sc__pause, .sc__map { --sc-big: 'Bowlby One', 'Arial Black', system-ui, sans-serif; --sc-head: 'Righteous', system-ui, sans-serif; --sc-text: 'Oswald', 'Arial Narrow', system-ui, sans-serif; }
+.sc { position: fixed; inset: 0; z-index: 50; background: #1b2a17; color: #fff; overflow: hidden; font-family: var(--sc-text); letter-spacing: 0.015em; user-select: none; -webkit-user-select: none; touch-action: none; }
+.sc__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc__layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; }
+.sc__back { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; z-index: 3; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; background: rgba(0,0,0,0.45); padding: 0.35rem 0.75rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.sc--menu { background: radial-gradient(120% 90% at 70% 10%, #ffb36b 0%, #f2766b 28%, #7b3f8f 58%, #1b1838 100%); touch-action: auto; }
+.sc__menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: min(0.9rem, 1.6vh); padding: 1.25rem; text-align: center; overflow-y: auto; }
+.sc__eyebrow { margin: 0; font-family: var(--sc-head); letter-spacing: 0.35em; text-transform: uppercase; font-size: 0.8rem; font-weight: 800; opacity: 0.85; }
+.sc .sc__title { margin: 0; font-size: clamp(2.8rem, min(12vw, 12vh), 7rem); font-family: var(--sc-big); font-weight: 400; letter-spacing: -0.04em; line-height: 1.15; background: linear-gradient(180deg, #fff6d8 0%, #ffd27a 45%, #ff7a59 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(80,20,60,0.5)); }
+.sc__lede { max-width: 34rem; margin: 0; font-weight: 600; line-height: 1.5; opacity: 0.95; }
+.sc__play { font: 400 1.3rem var(--sc-big); line-height: 1; padding: 1.05rem 3.2rem 0.8rem; border: 0; border-radius: 999px; background: #fff; color: #2a1638; cursor: pointer; box-shadow: 0 8px 24px rgba(30,10,50,0.35); }
+.sc__play:hover { background: #ffe9c9; }
+.sc__help { max-width: 52rem; font-size: 0.82rem; line-height: 1.45; background: rgba(0,0,0,0.28); border-radius: 14px; padding: 0.8rem 1rem; display: grid; gap: 0.35rem; }
+.sc__toasts { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }
+.sc__toasts div { background: rgba(10,10,20,0.72); padding: 0.4rem 0.9rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; animation: sc-in 0.25s ease-out; text-align: center; }
+@keyframes sc-in { from { opacity: 0; transform: translateY(-6px); } }
+.sc__touch { display: none; }
+@media (pointer: coarse) {
+  .sc__touch { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .sc__stickzone { position: absolute; left: 0; bottom: 0; width: 50%; height: 65%; pointer-events: auto; touch-action: none; }
+  .sc__stick { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.4); }
+  .sc__nub { position: absolute; left: 30px; top: 30px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+  .sc__buttons { position: absolute; right: 14px; bottom: max(70px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, 64px); gap: 10px; pointer-events: auto; }
+  .sc__btn { height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); background: rgba(0,0,0,0.45); color: #fff; font-weight: 900; font-size: 0.75rem; touch-action: none; }
+  .sc__btn--gas { background: rgba(40,170,80,0.65); }
+  .sc__btn--brake { background: rgba(200,50,50,0.6); }
+  .sc__btn--enter { background: rgba(255,200,40,0.6); font-size: 1.2rem; }
+}
+.sc__btn--fire { background: rgba(220,60,40,0.7); }
+.sc__loading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #11161c; font-weight: 700; z-index: 4; }
+.sc__spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.2); border-top-color: #ffb347; animation: sc-spin 0.9s linear infinite; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+
+.sc__debug {
+  position: fixed; left: 12px; top: 52px; z-index: 30; margin: 0; padding: 6px 9px;
+  font: 11px/1.45 ui-monospace, Menlo, monospace; color: #d7ffd9; background: rgba(0, 0, 0, 0.62);
+  border-radius: 6px; pointer-events: none; white-space: pre;
+}
+
+
+.sc__pause {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; width: min(92vw, 380px);
+  padding: 18px 20px; border-radius: 14px; background: rgba(12, 14, 18, 0.9); color: #eef0f3;
+  font: 14px/1.4 var(--sc-text); display: flex; flex-direction: column; gap: 10px;
+}
+.sc .sc__pause h2 { margin: 0 0 4px; font: 400 23px var(--sc-head); }
+.sc__pause label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sc__pause input[type='range'] { flex: 1; max-width: 170px; }
+.sc__pause-help { margin: 4px 0 0; font-size: 12px; color: #aab; }
+.sc__credits-list { max-width: 420px; line-height: 1.5; }
+.sc__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem 1rem; }
+.sc__controls table { border-collapse: collapse; width: 100%; font-size: 0.78rem; align-self: start; }
+.sc__controls caption { text-align: left; font: 400 1rem var(--sc-head); padding-bottom: 2px; }
+.sc__controls th { text-align: left; font-weight: 600; opacity: 0.6; font-size: 0.72rem; }
+.sc__controls td, .sc__controls th { padding: 1px 6px 1px 0; vertical-align: top; text-align: left; }
+.sc__controls td:first-child { opacity: 0.85; }
+.sc__pause .sc__controls { grid-template-columns: 1fr; max-height: 46vh; overflow-y: auto; margin-top: 6px; }
+.sc__credits-list summary { cursor: pointer; color: #ccd; }
+.sc__credits-list a { color: #9cc4ff; }
+.sc__btn--resume { position: static; align-self: stretch; padding: 9px; }
+
+.sc__credits {
+  position: fixed; right: 10px; bottom: 6px; z-index: 12; max-width: 60vw; padding: 2px 8px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45); color: #e8e8e8; font: 11px/1.4 var(--sc-text); pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc__photo-note {
+  position: fixed; left: 50%; top: 48px; transform: translateX(-50%); z-index: 12; padding: 4px 12px; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55); color: #cfe3ff; font: 500 13px var(--sc-text); pointer-events: none;
+}
+.sc__pause input[type='password'] { flex: 1; max-width: 170px; padding: 3px 6px; }
+
+/* start screen: the light version */
+.sc__lite { display: flex; align-items: center; gap: 10px; margin: 4px auto; padding: 9px 14px; border-radius: 12px; background: rgba(0,0,0,0.28); font-size: 14px; cursor: pointer; }
+.sc .sc__lite input { width: 20px; height: 20px; min-width: 0; min-height: 0; margin: 0; flex: none; accent-color: #ff8a3d; }
+
+/* link to the street-viewer test scenes (StreetViewerPage) */
+.sc__street-link { display: block; margin: 4px auto 0; width: fit-content; max-width: 100%; color: inherit; opacity: 0.85; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.sc__street-link:hover { opacity: 1; }
+
+/* the world map (WorldMap.tsx) */
+.sc__map { position: fixed; inset: 0; z-index: 35; background: #11161c; touch-action: auto; }
+.sc__map-box { width: 100%; height: 100%; color: #222; font: 12px var(--sc-text); }
+.sc__map-top { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: min(94vw, 820px); padding: 10px 14px; border-radius: 12px; background: rgba(10, 14, 20, 0.82); text-align: center; }
+.sc__map-top p { margin: 8px 0 0; font-size: 13px; }
+.sc__map-cities { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.sc__map-cities button { border: 0; border-radius: 999px; padding: 5px 11px; font: 600 13px var(--sc-text); color: #fff; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
+.sc__map-cities button:hover { background: rgba(255, 255, 255, 0.32); }
+.sc__map-cities .sc__map-close { background: #fff; color: #111; }
+.sc__me { width: 0; height: 0; border: 9px solid transparent; border-top-width: 0; border-bottom: 22px solid #1769ff; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.sc__mark { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222; }
+
+/* famous places and airports on the world map */
+.sc__sight { min-height: 26px; border: 0; border-radius: 999px; padding: 3px 9px; font: 700 12px var(--sc-text); white-space: nowrap; cursor: pointer; color: #2b1d00; background: #ffcf40; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.sc__sight--fly { color: #05283a; background: #9fdcff; font-weight: 600; }
+.sc__sight:hover, .sc__sight:focus-visible { z-index: 5; outline: 2px solid #fff; }
+
+/* Controller: the highlighted control in a menu, and the map's aim point */
+.sc .pad-focus { outline: 3px solid #ffd23c; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(255, 210, 60, 0.25); }
+.sc__padnote { margin: 10px 0 0; font-size: 15px; opacity: 0.9; }
+.sc__warn { max-width: 520px; margin: 10px auto; padding: 12px 16px; border-radius: 12px; background: rgba(120, 20, 20, 0.55); font-size: 15px; line-height: 1.45; }
+.sc__map-cross { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid #ffd23c; border-radius: 50%; pointer-events: none; z-index: 2; box-shadow: 0 0 0 1px rgba(0,0,0,0.5); }
+.sc__map-cross::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #ffd23c; }
+/* Pause menu: normal-size tick boxes (the site makes inputs touch-sized) and real buttons */
+.sc .sc__pause input[type='checkbox'] { width: 20px; height: 20px; min-width: 0; min-height: 0; margin: 0; flex: none; accent-color: #ff8a3d; }
+.sc__pause label:has(> input[type='checkbox']) { justify-content: flex-start; }
+.sc .sc__pause .sc__btn--resume { height: auto; min-height: 0; border: 0; border-radius: 10px; background: #fff; color: #2a1638; font: 700 15px var(--sc-text); cursor: pointer; }
+.sc .sc__pause .sc__btn--quiet { background: rgba(255, 255, 255, 0.14); color: #eef0f3; font-weight: 600; }
+
+/* Split-screen: each player's part of the screen */
+.sc__seat { position: fixed; z-index: 11; pointer-events: none; overflow: hidden; }
+.sc__join { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 12; padding: 6px 14px; border-radius: 999px; background: rgba(10,10,20,0.75); font: 600 13px var(--sc-text); pointer-events: none; white-space: nowrap; }
+.sc__players { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sc__players span { margin-right: auto; }
+.sc .sc__pause .sc__drop { min-height: 0; padding: 4px 10px; border: 2px solid; border-radius: 999px; background: transparent; color: #eef0f3; font: 600 13px var(--sc-text); cursor: pointer; }
+.sc__seat--empty { display: grid; place-items: center; background: #14171c; text-align: center; font: 600 16px/1.6 var(--sc-text); color: #cfd3da; }
+.sc__seat--empty b:first-child { display: inline-block; padding: 0 12px; border-radius: 999px; background: var(--seat); color: #111; }
+
+/* Playing: what's on the screen is in games/city/Hud.css */
+.sc__hud { position: absolute; inset: 0; pointer-events: none; }
+.sc__leave { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
+.sc__pause h2 small { margin-left: 8px; font-size: 0.65em; opacity: 0.6; }
+.sc .sc__touch .sc__btn--pause { position: absolute; left: 50%; top: max(10px, env(safe-area-inset-top)); width: 44px; height: 44px; margin-left: -22px; pointer-events: auto; border-radius: 10px; }
+.sc__sign { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin: 0 0.15em; border-radius: 0.35em; background: #f4f3f0; color: #15151a; vertical-align: -0.35em; }
+.sc__sign svg { width: 1.15em; height: 1.15em; }
+/* The site's accessibility button: on the start screen and in the pause menu, not over the game (it sits on the stars). */
+body:has(.sc__hud):not(:has(.sc__pause)) .accessibility-button { display: none; }
